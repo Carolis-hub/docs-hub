@@ -64,8 +64,13 @@ escreva `[Confirmar: …]` no texto e liste a dúvida no `LEIAME.md`.
 1. **Inventário**: liste os arquivos da origem (tipo, tamanho, título). Leia
    `.md`, `.html`, `.txt`, `.docx` e `.pdf`; o que não conseguir ler fica numa
    lista de "não tratados".
-2. **Proposta de estrutura**, **sem escrever nada ainda**: agrupe por assunto
-   em pastas (um nível só) e classifique cada arquivo como procedimento,
+2. **Proposta de estrutura**, **sem escrever nada ainda**: **ignore as pastas
+   da origem** e reorganize por assunto e por jornada do usuário (por exemplo:
+   Primeiros passos, Cadastros, Operação do dia a dia, Configurações,
+   Relatórios, Dúvidas frequentes), em até **dois níveis** de pastas
+   (grupo e, se precisar, subgrupo). Junte arquivos curtos do mesmo assunto,
+   divida os que tratam de vários assuntos (sem perder conteúdo) e ordene as
+   pastas e os arquivos com prefixo numérico (`01-`, `02-`) e classifique cada arquivo como procedimento,
    funcionalidade ou configuração. Mostre a tabela
    `arquivo original → pasta/arquivo novo → tipo`, aponte duplicados e arquivos
    sem lugar claro. **Espere a confirmação do usuário.**
