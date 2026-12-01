@@ -12,6 +12,23 @@ Sem `--gravar` é **simulação**: lê, converte, classifica e mostra o que fari
 sem escrever nada. Repita com `--gravar` para aplicar. O relatório fica em
 `.ingestao\relatorio-ingestao.md` (pasta ignorada pelo git).
 
+## Cópia local dos documentos enviados
+
+Com `--gravar` e `--versao`, além de enviar ao hub a ingestão salva no
+explorador de arquivos uma cópia dos documentos que enviou, já preparados (sem
+front matter, com o título como `#`), na mesma estrutura de pastas da origem e
+com um `LEIAME.md` de índice. A pasta fica **ao lado da origem** e se chama
+`<Produto>_<versao>_formatada` (sem acentos, espaços viram `-`):
+
+```
+npm run ingestao -- "C:\Users\voce\Downloads\base-pricefy" --projeto docs-hub-dev-16c1f --produto "Pricefy" --versao 1 --sem-imagens --gravar
+```
+
+cria `C:\Users\voce\Downloads\Pricefy_1_formatada`. Use `--copia-local <pasta>`
+para escolher outro lugar. Em simulação (sem `--gravar`) nada é salvo. A pasta é
+refeita a cada gravação, então edições feitas nela não voltam ao hub; imagens
+não são copiadas; os conteúdos repetidos aparecem uma vez só.
+
 ## Sincronização contínua
 
 Há três jeitos de manter a pasta em dia com o docs-hub. Em todos, nada é
@@ -83,7 +100,7 @@ e o editor permite trocar antes de aprovar.
 recebe os arquivos; id, nome ou slug), `--fonte <nome>` (padrão: produto + nome da pasta; é o que
 liga os arquivos aos registros, então não mude depois), `--projeto`, `--gravar`,
 `--sem-imagens`, `--verificar-links`, `--rest`, `--autor`, `--saida`,
-`--estrito`, `--ajuda`.
+`--versao`, `--copia-local`, `--estrito`, `--ajuda`.
 
 Imagens: com `--gravar` e sem `--sem-imagens`, as imagens locais vão ao
 Cloudinary (mesmas variáveis do importador). Credenciais do Firestore:

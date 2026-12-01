@@ -6,6 +6,7 @@ import { getApps, initializeApp } from 'firebase-admin/app'
 import { getFirestore, initializeFirestore } from 'firebase-admin/firestore'
 import { criarResolvedorImagens } from '../migrate/images.ts'
 import { criarVerificadorDeLinks } from '../migrate/links.ts'
+import { nomeDaPastaFormatada, salvarCopiaLocal } from './copia-local.ts'
 import { ingerir } from './ingerir.ts'
 import { observar } from './observar.ts'
 import { relatorioDaIngestao } from './relatorio.ts'
@@ -38,6 +39,10 @@ Não lê .docx nem .pdf ainda: eles aparecem no relatório como ignorados.
   --verificar-links    Confere links externos por HTTP
   --rest               Grava por REST em vez de gRPC (redes com proxy/firewall)
   --autor <uid>        Autor gravado nos artigos (padrão: ingestao)
+  --versao <v>         Versão do produto. Com --gravar, salva também uma cópia dos
+                       documentos enviados numa pasta <Produto>_<versao>_formatada,
+                       ao lado da pasta de origem
+  --copia-local <pasta> Onde salvar essa cópia (com --gravar); dispensa o nome padrão
   --saida <pasta>      Relatório e cache de imagens (padrão: ./.ingestao)
   --estrito            Código de saída 1 se houver arquivos com erro
   --observar           Fica vigiando a pasta e sincroniza quando algo muda (Ctrl+C para
@@ -68,6 +73,8 @@ async function main(): Promise<number> {
       rest: { type: 'boolean', default: false },
       autor: { type: 'string', default: 'ingestao' },
       saida: { type: 'string' },
+      versao: { type: 'string' },
+      'copia-local': { type: 'string' },
       estrito: { type: 'boolean', default: false },
       observar: { type: 'boolean', default: false },
       'a-cada': { type: 'string' },
@@ -163,6 +170,30 @@ async function main(): Promise<number> {
       path.join(saida, 'relatorio-ingestao.md'),
       relatorioDaIngestao(resultado, !values.gravar),
     )
+
+    if (values.gravar && (values.versao || values['copia-local'])) {
+      const destino = values['copia-local']
+        ? path.resolve(values['copia-local'])
+        : path.join(
+            path.dirname(baseDir),
+            nomeDaPastaFormatada(resultado.produtoNome, values.versao ?? ''),
+          )
+      const copia = await salvarCopiaLocal(
+        destino,
+        {
+          produto: resultado.produtoNome,
+          versao: values.versao,
+          geradoEm: new Date(),
+        },
+        resultado.documentos,
+      )
+      console.log(
+        `${hora()} Cópia local: ${copia.escritos.length} arquivos em ${copia.pasta}` +
+          (copia.pulados.length
+            ? ` (${copia.pulados.length} não copiados)`
+            : ''),
+      )
+    }
 
     const c = resultado.contagem
     console.log(

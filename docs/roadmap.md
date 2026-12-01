@@ -342,6 +342,9 @@ excluir um, excluir em lote, entrar como a leitora criada). Fica em aberto:
       organiza uma pasta de documentos soltos em `<Produto>_<versao>_formatada`
       (padrão de `docs/padrao-de-manual.md`) antes da ingestão. Escrito, ainda
       não exercitado com uma pasta real
+- [x] Ingestão: `--versao`/`--copia-local` salvam, ao gravar, uma cópia dos
+      documentos enviados em `<Produto>_<versao>_formatada` (testada em unidade;
+      ainda não rodada com uma pasta real e o Firebase)
 - [ ] Importar/escrever os artigos conceituais (ex.: "Gerenciamento de tipo de
       índice") e um glossário: sem o conteúdo, a IA só pode dizer que não achou
 - [ ] Rodar `assistente-avaliar` com a chave real e perguntas de conceito

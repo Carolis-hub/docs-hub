@@ -26,6 +26,7 @@ import {
   type ArquivoFonte,
   type DocumentoLido,
 } from './fonte.ts'
+import type { DocumentoParaCopia } from './copia-local.ts'
 import { resumirMudancas } from './mudancas.ts'
 
 export type EstadoArquivo = EstadoArquivoIngestao
@@ -47,6 +48,10 @@ export interface ResultadoIngestao {
   fonteId: string
   arquivos: ResultadoArquivo[]
   contagem: Record<EstadoArquivo, number>
+  /** Nome do produto de destino. */
+  produtoNome: string
+  /** Documentos lidos e preparados (sem os repetidos), para a cópia local. */
+  documentos: DocumentoParaCopia[]
   /** Relatório do importador (imagens com falha, links quebrados, avisos). */
   conversao: Relatorio
 }
@@ -628,5 +633,20 @@ export async function ingerir(
   }
 
   resultados.sort((a, b) => a.caminho.localeCompare(b.caminho))
-  return { fonteId, arquivos: resultados, contagem, conversao: plano.relatorio }
+  const documentos: DocumentoParaCopia[] = [...lidos]
+    .filter(([caminho]) => estados.get(caminho) !== 'duplicado')
+    .map(([caminho, l]) => ({
+      caminho,
+      titulo: l.doc.titulo,
+      conteudo: l.doc.conteudo,
+      formato: l.doc.formato,
+    }))
+  return {
+    fonteId,
+    arquivos: resultados,
+    contagem,
+    produtoNome: produto.nome,
+    documentos,
+    conversao: plano.relatorio,
+  }
 }
