@@ -338,6 +338,10 @@ excluir um, excluir em lote, entrar como a leitora criada). Fica em aberto:
       extração e a importação em etapas, só gravando com confirmação
 - [x] Comando `/iniciar-kb` sobe o sistema no localhost (`--assistente` também
       sobe o assistente de IA)
+- [x] Comando `/criar-documentacao` (`.claude/commands/criar-documentacao.md`)
+      organiza uma pasta de documentos soltos em `<Produto>_<versao>_formatada`
+      (padrão de `docs/padrao-de-manual.md`) antes da ingestão. Escrito, ainda
+      não exercitado com uma pasta real
 - [ ] Importar/escrever os artigos conceituais (ex.: "Gerenciamento de tipo de
       índice") e um glossário: sem o conteúdo, a IA só pode dizer que não achou
 - [ ] Rodar `assistente-avaliar` com a chave real e perguntas de conceito
