@@ -29,6 +29,24 @@ para escolher outro lugar. Em simulação (sem `--gravar`) nada é salvo. A past
 refeita a cada gravação, então edições feitas nela não voltam ao hub; imagens
 não são copiadas; os conteúdos repetidos aparecem uma vez só.
 
+## Desfazer uma ingestão
+
+`npm run ingestao-remover` apaga do hub o que uma ingestão criou, para refazê-la
+(por exemplo, depois de reorganizar a pasta). Sem `--gravar` é simulação e
+gera `.ingestao\relatorio-remocao.md`.
+
+```
+npm run ingestao-remover -- --projeto docs-hub-dev-16c1f --fonte pricefy-base-conhecimento-pricefy-liberado
+```
+
+A fonte é o nome que aparece no fim da ingestão: `Gravado (<fonte>)`. Remove os
+artigos (com versões, comentários e alteração pendente), os registros da fonte, o
+painel de sincronização e os **subprodutos que ficarem vazios**. O produto nunca é
+removido. **Mantém** artigo publicado ou fora de rascunho/revisão e artigo
+editado por uma pessoa (`--incluir-editados` remove os editados; publicado,
+nunca). Os arquivos da pasta e as cópias locais não são tocados. Depois de
+remover, rodar a ingestão de novo cria tudo outra vez.
+
 ## Sincronização contínua
 
 Há três jeitos de manter a pasta em dia com o docs-hub. Em todos, nada é

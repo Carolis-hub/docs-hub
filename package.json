@@ -21,6 +21,7 @@
     "alt-texto": "node scripts/alt-texto/index.ts",
     "estrutura": "node scripts/estrutura/index.ts",
     "ingestao": "node scripts/ingestao/index.ts",
+    "ingestao-remover": "node scripts/ingestao/remover.ts",
     "assistente": "node scripts/assistente/index.ts",
     "assistente-avaliar": "node scripts/assistente/avaliar.ts"
   },

@@ -22,6 +22,7 @@ describe('CLIs rodam no Node puro', () => {
     ['scripts/alt-texto/index.ts', /Uso: node scripts\/alt-texto/],
     ['scripts/estrutura/index.ts', /Uso: node scripts\/estrutura/],
     ['scripts/ingestao/index.ts', /Uso: node scripts\/ingestao/],
+    ['scripts/ingestao/remover.ts', /Uso: node scripts\/ingestao\/remover/],
     ['scripts/assistente/index.ts', /Uso: node scripts\/assistente\/index/],
     ['scripts/assistente/avaliar.ts', /Uso: node scripts\/assistente\/avaliar/],
     [

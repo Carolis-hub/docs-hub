@@ -33,6 +33,7 @@ const ROTULOS: Record<string, string> = {
   'usuario.excluir': 'Excluiu um usuário',
   'migracao.importar': 'Importou documentos (migração)',
   'ingestao.sincronizar': 'Sincronizou uma pasta de documentos',
+  'ingestao.remover': 'Desfez uma ingestão de documentos',
 }
 
 export function rotuloDaAuditoria(acao: string): string {

@@ -345,6 +345,9 @@ excluir um, excluir em lote, entrar como a leitora criada). Fica em aberto:
 - [x] Ingestão: `--versao`/`--copia-local` salvam, ao gravar, uma cópia dos
       documentos enviados em `<Produto>_<versao>_formatada` (testada em unidade;
       ainda não rodada com uma pasta real e o Firebase)
+- [x] `npm run ingestao-remover` desfaz uma ingestão (artigos em rascunho/revisão
+      não editados, registros da fonte e subprodutos vazios); simulação por
+      padrão. Testado no Emulator; ainda não rodado no Firebase `dev`
 - [ ] Importar/escrever os artigos conceituais (ex.: "Gerenciamento de tipo de
       índice") e um glossário: sem o conteúdo, a IA só pode dizer que não achou
 - [ ] Rodar `assistente-avaliar` com a chave real e perguntas de conceito
